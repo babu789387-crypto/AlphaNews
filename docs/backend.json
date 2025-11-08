@@ -1,0 +1,616 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Alfa News application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "authProvider": {
+          "type": "string",
+          "description": "Authentication provider used by the user (e.g., google, email)."
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of the user (e.g., guest, subscriber, reporter, editor, admin)."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the user."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Full name of the user."
+        },
+        "address": {
+          "type": "string",
+          "description": "Address of the user."
+        },
+        "constituency": {
+          "type": "string",
+          "description": "Constituency of the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "authProvider",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Post": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Post",
+      "type": "object",
+      "description": "Represents a news post in the Alfa News application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Post entity."
+        },
+        "headline": {
+          "type": "string",
+          "description": "Headline of the news post."
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the news post."
+        },
+        "mediaType": {
+          "type": "string",
+          "description": "Type of media associated with the post (e.g., image, video)."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "description": "URL of the media associated with the post.",
+          "format": "uri"
+        },
+        "mediaWidth": {
+          "type": "number",
+          "description": "Width of the media."
+        },
+        "mediaHeight": {
+          "type": "number",
+          "description": "Height of the media."
+        },
+        "mediaThumbnailUrl": {
+          "type": "string",
+          "description": "URL of the media thumbnail.",
+          "format": "uri"
+        },
+        "mediaDuration": {
+          "type": "number",
+          "description": "Duration of the media (for videos)."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to Category. (Relationship: Category 1:N Post)"
+        },
+        "location": {
+          "type": "string",
+          "description": "Location associated with the news post."
+        },
+        "reporterId": {
+          "type": "string",
+          "description": "Reference to User who reported/created the post. (Relationship: User 1:N Post)"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the news post (e.g., published, suspended, draft)."
+        },
+        "isAiSummarized": {
+          "type": "boolean",
+          "description": "Indicates whether the post content has been AI-summarized."
+        },
+        "originalContentLength": {
+          "type": "number",
+          "description": "Length of the original content before AI summarization."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the post was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the post was last updated.",
+          "format": "date-time"
+        },
+        "views": {
+          "type": "number",
+          "description": "Number of views for the post."
+        },
+        "likesCount": {
+          "type": "number",
+          "description": "Number of likes for the post."
+        },
+        "commentsCount": {
+          "type": "number",
+          "description": "Number of comments for the post."
+        },
+        "spentTimeAvg": {
+          "type": "number",
+          "description": "Average time spent on the post."
+        }
+      },
+      "required": [
+        "id",
+        "headline",
+        "content",
+        "mediaType",
+        "mediaUrl",
+        "mediaWidth",
+        "mediaHeight",
+        "categoryId",
+        "location",
+        "reporterId",
+        "status",
+        "isAiSummarized",
+        "createdAt",
+        "updatedAt",
+        "views",
+        "likesCount",
+        "commentsCount",
+        "spentTimeAvg"
+      ]
+    },
+    "RSSFeed": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RSSFeed",
+      "type": "object",
+      "description": "Represents an RSS feed source for news aggregation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RSSFeed entity."
+        },
+        "url": {
+          "type": "string",
+          "description": "URL of the RSS feed."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the RSS feed."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to Category. (Relationship: Category 1:N RSSFeed)"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Indicates whether the RSS feed is active."
+        },
+        "lastFetchStatus": {
+          "type": "string",
+          "description": "Status of the last fetch attempt (e.g., success, failed, pending)."
+        },
+        "lastError": {
+          "type": "string",
+          "description": "Error message from the last failed fetch attempt."
+        },
+        "addedBy": {
+          "type": "string",
+          "description": "Reference to User who added the RSS feed. (Relationship: User 1:N RSSFeed)"
+        },
+        "addedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the RSS feed was added.",
+          "format": "date-time"
+        },
+        "lastFetchedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the RSS feed was last fetched.",
+          "format": "date-time"
+        },
+        "fetchCount": {
+          "type": "number",
+          "description": "Number of times the RSS feed has been fetched."
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "name",
+        "categoryId",
+        "isActive",
+        "lastFetchStatus",
+        "addedBy",
+        "addedAt",
+        "fetchCount"
+      ]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "Represents a category for news posts and RSS feeds.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the category."
+        },
+        "slug": {
+          "type": "string",
+          "description": "Slug of the category (for URL-friendly representation)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the category."
+        },
+        "color": {
+          "type": "string",
+          "description": "Color associated with the category (for UI representation)."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Indicates whether the category is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the category was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "slug",
+        "isActive",
+        "createdAt"
+      ]
+    },
+    "Comment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Comment",
+      "type": "object",
+      "description": "Represents a comment on a news post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Comment entity."
+        },
+        "postId": {
+          "type": "string",
+          "description": "Reference to Post that the comment belongs to. (Relationship: Post 1:N Comment)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User who created the comment. (Relationship: User 1:N Comment)"
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the comment."
+        },
+        "isEdited": {
+          "type": "boolean",
+          "description": "Indicates whether the comment has been edited."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the comment was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the comment was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "postId",
+        "userId",
+        "content",
+        "isEdited",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Like": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Like",
+      "type": "object",
+      "description": "Represents a 'like' on a news post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Like entity."
+        },
+        "postId": {
+          "type": "string",
+          "description": "Reference to Post that was liked. (Relationship: Post 1:N Like)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User who liked the post. (Relationship: User 1:N Like)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the like was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "postId",
+        "userId",
+        "createdAt"
+      ]
+    },
+    "Notification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Notification",
+      "type": "object",
+      "description": "Represents a notification sent to users.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Notification entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the notification."
+        },
+        "body": {
+          "type": "string",
+          "description": "Body of the notification."
+        },
+        "postId": {
+          "type": "string",
+          "description": "Reference to Post associated with the notification. (Relationship: Post 1:N Notification)"
+        },
+        "sentBy": {
+          "type": "string",
+          "description": "Reference to User who sent the notification. (Relationship: User 1:N Notification)"
+        },
+        "sentAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the notification was sent.",
+          "format": "date-time"
+        },
+        "deliveryCount": {
+          "type": "number",
+          "description": "Number of users the notification was delivered to."
+        },
+        "openCount": {
+          "type": "number",
+          "description": "Number of users who opened the notification."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "body",
+        "sentBy",
+        "sentAt",
+        "deliveryCount",
+        "openCount"
+      ]
+    },
+    "UserSession": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserSession",
+      "type": "object",
+      "description": "Represents a user session for authentication purposes.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserSession entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User associated with the session. (Relationship: User 1:N UserSession)"
+        },
+        "token": {
+          "type": "string",
+          "description": "Session token."
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the session expires.",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the session was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "token",
+        "expiresAt",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. Uses path-based ownership for private data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/posts/{postId}",
+        "definition": {
+          "entityName": "Post",
+          "schema": {
+            "$ref": "#/backend/entities/Post"
+          },
+          "description": "Stores public news posts. Includes denormalized 'reporterRole' field for authorization independence.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier of the post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Stores categories for news posts and RSS feeds.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique identifier of the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/posts/{postId}/comments/{commentId}",
+        "definition": {
+          "entityName": "Comment",
+          "schema": {
+            "$ref": "#/backend/entities/Comment"
+          },
+          "description": "Stores comments for individual posts.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier of the post."
+            },
+            {
+              "name": "commentId",
+              "description": "The unique identifier of the comment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/posts/{postId}/likes/{likeId}",
+        "definition": {
+          "entityName": "Like",
+          "schema": {
+            "$ref": "#/backend/entities/Like"
+          },
+          "description": "Stores likes for individual posts.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier of the post."
+            },
+            {
+              "name": "likeId",
+              "description": "The unique identifier of the like."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/rss_feeds/{rssFeedId}",
+        "definition": {
+          "entityName": "RSSFeed",
+          "schema": {
+            "$ref": "#/backend/entities/RSSFeed"
+          },
+          "description": "Stores RSS feed sources.",
+          "params": [
+            {
+              "name": "rssFeedId",
+              "description": "The unique identifier of the RSS feed."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/notifications/{notificationId}",
+        "definition": {
+          "entityName": "Notification",
+          "schema": {
+            "$ref": "#/backend/entities/Notification"
+          },
+          "description": "Stores notifications sent to users.",
+          "params": [
+            {
+              "name": "notificationId",
+              "description": "The unique identifier of the notification."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/user_sessions/{userSessionId}",
+        "definition": {
+          "entityName": "UserSession",
+          "schema": {
+            "$ref": "#/backend/entities/UserSession"
+          },
+          "description": "Stores user session information for authentication.",
+          "params": [
+            {
+              "name": "userSessionId",
+              "description": "The unique identifier of the user session."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Indicates admin role for a user. Existence of document grants admin privileges.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support a news application with role-based access control, AI summarization, and RSS feed integration. Key design decisions were made to ensure security, scalability, and maintainability.\n\n**Authorization Independence (CRITICAL):**\nTo avoid hierarchical authorization dependencies and ensure atomic operations, the structure denormalizes authorization data.  For example, instead of relying on `get()` calls to verify a user's role on the `/users/{userId}` document, the role is denormalized directly into the `/posts/{postId}` collection as the `reporterRole`. This denormalization is crucial for enabling atomic transactions when creating or modifying posts. Similarly, the membership model (`members` map) copies the user role onto the collaborative data. This approach removes the need for complex security rules that traverse the database, leading to more secure and efficient operations.\n\n**Structural Segregation (Homogeneous Security Posture):**\nThe data structure uses structural segregation to enforce a homogeneous security posture. For example, user-generated content is stored under the `/users/{userId}/posts/{postId}` path, while public posts are stored under the `/posts/{postId}` path. This segregation ensures that all documents within a collection share the same security requirements, simplifying the rules and reducing the risk of unintended access.\n\n**Access Modeling (Standardization and Consistency):**\nAccess modeling relies on path-based ownership and membership maps to define authorization. Path-based ownership is used for private user data, such as user profiles and settings, stored under the `/users/{userId}` path. Collaborative data, such as posts and comments, uses membership maps to define access rights.  For instance, the `/posts/{postId}` collection might contain a `members` map indicating the roles of different users on that post. Global roles are managed using the `/roles_admin/{uid}` collection, where the existence of a document indicates administrative privileges.\n\n**QAPs (Rules are not Filters):**\nThe structure supports secure `list` operations by segregating data based on access requirements. Public posts are stored in the `/posts` collection, allowing anyone to list them. User-specific posts are stored in `/users/{userId}/posts`, restricting list access to the owning user or admins.  This segregation ensures that security rules do not act as filters, preventing unintended data exposure.\n\n**Invariants:**\nThe structure is designed to support the integrity of ownership, timestamps, and denormalized data. Ownership is enforced through path-based rules and membership maps. Timestamps are automatically managed using server timestamps.  Denormalized data is kept consistent through backend functions or triggers that update related data when changes occur.  For example, updating a user's role will trigger a function to update the `reporterRole` field on all posts created by that user.\n"
+  }
+}
